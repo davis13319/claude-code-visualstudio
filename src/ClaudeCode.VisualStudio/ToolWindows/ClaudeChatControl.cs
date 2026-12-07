@@ -634,6 +634,9 @@ namespace ClaudeCode.VisualStudio
         // *installed* version each time, so the outdated warning clears as soon as the user updates.
         private static string _cachedLatestCli;
 
+        // [offline] 원내 AI 서버 전용 빌드: claude.ai 로그인 확인·npm 업데이트 확인을 하지 않는다.
+        private static readonly bool OfflineMode = true;
+
         // How long to hold back the version probe on the load path. `claude --version` is a ~3s
         // process; the install/login banners it gates do not depend on it, so it can wait until
         // the IDE is past its startup rush.
@@ -651,7 +654,8 @@ namespace ClaudeCode.VisualStudio
                     Perf.Step("setup: ClaudeCliLocator.IsInstalled", t);
 
                     t = Perf.Now;
-                    bool loggedIn = cliFound && AccountService.HasStoredToken();
+                    // [offline] 원내 AI 서버(ANTHROPIC_BASE_URL)로 연결 — claude.ai 로그인을 쓰지 않으므로 확인하지 않는다.
+                    bool loggedIn = cliFound;
                     Perf.Step("setup: HasStoredToken", t);
                     // npm presence decides whether the banner offers a one-click "Install CLI"
                     // (runs npm in a visible terminal) or just a "get Node.js" link.
@@ -685,7 +689,7 @@ namespace ClaudeCode.VisualStudio
                         await System.Threading.Tasks.Task.Delay(versionDelayMs).ConfigureAwait(false);
                     }
 
-                    if (cliFound && loggedIn)
+                    if (!OfflineMode && cliFound && loggedIn)   // [offline] claude auth status 생략
                     {
                         // Confirm with the CLI now that we are off the load path. HasStoredToken
                         // only proves somebody signed in once; the file outlives the token, so an
@@ -707,7 +711,7 @@ namespace ClaudeCode.VisualStudio
                         Perf.Step("setup: claude --version (process)", t);
 
                         t = Perf.Now;
-                        latestCliVersion = GetLatestCliVersion();
+                        latestCliVersion = null;   // [offline] npm registry 조회 안 함 (인터넷 없음, 업데이트 안내 끔)
                         Perf.Step("setup: npm registry latest (network)", t);
                         cliOutdated = IsCliOutdated(cliVersion, latestCliVersion);
                         Log.Write("setup: cli=" + (cliVersion ?? "?") + " latest=" +

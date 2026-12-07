@@ -492,8 +492,7 @@
       // The host now says whether the CLI actually blamed authentication. Fall back to sniffing
       // the text only for messages that predate the flag — guessing from "exited (code" is what
       // sent people to fix a login that was never broken.
-      const wantsLogin = typeof p.login === "boolean" ? p.login
-        : /log ?in|logged in|auth|credential|unauthor|could not launch/.test(low);
+      const wantsLogin = false;   // [offline] 원내 AI 서버 전용 — 로그인 안내 없음
       if (wantsLogin)
         extra = '<div class="err-actions"><button class="sb-btn" data-act="login">Sign in</button></div>';
       else if (/credit|billing|subscription|quota|insufficient|payment|plan/.test(low))
@@ -1146,7 +1145,7 @@
         h += '</div>';
       }
 
-      h += '<div style="margin-top:12px"><a class="ulink" href="#" data-url="' + window.md.esc(acct.manageUrl || "https://claude.ai") + '">Manage usage on claude.ai</a></div>';
+      if (acct.manageUrl) h += '<div style="margin-top:12px"><a class="ulink" href="#" data-url="' + window.md.esc(acct.manageUrl) + '">Manage usage on claude.ai</a></div>';   // [offline]
 
       const ins = acct.insights || {};
       const p = ins[usagePeriod] || ins.day || ins.week;

@@ -53,7 +53,14 @@ namespace ClaudeCode.VisualStudio.Services
             _http.DefaultRequestHeaders.Add("anthropic-version", "2023-06-01");
         }
 
-        public static async Task<AccountData> FetchAsync()
+        // [offline] 원내 AI 서버 전용: claude.ai 계정·사용량 조회(api.anthropic.com)를 하지 않는다.
+        public static Task<AccountData> FetchAsync()
+        {
+            return Task.FromResult(new AccountData { AuthMethod = "원내 AI 서버 (로그인 없음)", ManageUrl = "" });
+        }
+
+        // 원본 구현 (사용 안 함)
+        private static async Task<AccountData> FetchOnlineAsync()
         {
             var result = new AccountData();
             try

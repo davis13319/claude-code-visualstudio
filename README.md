@@ -379,3 +379,14 @@ You must have a valid Claude Code subscription/credentials to use it.
 Publishing this extension to the Visual Studio Marketplace (publisher setup, Azure DevOps PAT,
 signing, trademark/naming compliance) is documented separately in
 [`marketplace/PUBLISHING.md`](marketplace/PUBLISHING.md).
+
+---
+
+## Offline fork (원내 AI 서버 전용)
+
+이 브랜치(`offline-no-login`)는 Claude Code CLI 를 `ANTHROPIC_BASE_URL` 로 원내 AI 서버(vLLM)에 연결해 쓰는 환경용이다.
+
+- 로그인 안내 배너·"Sign in" 버튼을 띄우지 않는다 (CLI 가 있으면 사용 가능으로 본다).
+- `claude auth status` 확인, `api.anthropic.com` 계정·사용량 조회, npm 최신 버전 조회를 하지 않는다.
+- 버전 `1.0.25.1`, 표시 이름 `(Unofficial, Offline)`.
+- CLI 설정(서버 주소·모델)은 `%USERPROFILE%\.claude\settings.json` 을 그대로 쓴다.

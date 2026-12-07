@@ -388,5 +388,5 @@ signing, trademark/naming compliance) is documented separately in
 
 - 로그인 안내 배너·"Sign in" 버튼을 띄우지 않는다 (CLI 가 있으면 사용 가능으로 본다).
 - `claude auth status` 확인, `api.anthropic.com` 계정·사용량 조회, npm 최신 버전 조회를 하지 않는다.
-- 버전 `1.0.25.1`, 표시 이름 `(Unofficial, Offline)`.
+- 버전 `1.0.25.1`, 표시 이름 끝에 `(Offline)`.
 - CLI 설정(서버 주소·모델)은 `%USERPROFILE%\.claude\settings.json` 을 그대로 쓴다.

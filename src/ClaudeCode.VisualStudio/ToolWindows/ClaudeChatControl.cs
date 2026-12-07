@@ -1477,7 +1477,7 @@ namespace ClaudeCode.VisualStudio
             var fallback = CliModelList.Fallback();
             _host.PostMessage("init", new
             {
-                version = "1.0.25",
+                version = "1.0.25.1",
                 theme = _theme.GetThemeVariables(),
                 model = _model,
                 effort = _effort,
